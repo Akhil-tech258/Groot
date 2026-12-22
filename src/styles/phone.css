@@ -1,0 +1,290 @@
+/* Step 6: Dashboard summary, Phone connection, Pairing screen, QR code, and Mobile polish */
+
+.settings-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.phone-settings-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.phone-settings-card.tactile-card:hover {
+  transform: none;
+}
+
+.phone-connect-grid {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+  padding-top: 4px;
+}
+
+.qr-frame {
+  display: inline-flex;
+  padding: 10px;
+  border-radius: 14px;
+  background-color: #fbf7f0;
+  border: 1px solid var(--color-border-strong);
+}
+
+.phone-connect-details {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.phone-url-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.phone-url-code {
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-family: var(--font-sans);
+  font-size: 13.5px;
+  font-weight: 600;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border-strong);
+  color: var(--color-text);
+  word-break: break-all;
+}
+
+.pairing-box {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background-color: var(--color-bg);
+  border: 1px solid var(--color-border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.pairing-box-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pairing-code-display {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pairing-code-digits {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--color-primary);
+}
+
+.pairing-code-expiry {
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.paired-devices-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.paired-device-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--color-border);
+  flex-wrap: wrap;
+}
+
+.paired-device-row:last-child {
+  border-bottom: 0;
+  padding-bottom: 2px;
+}
+
+.paired-device-main {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.paired-device-name {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+/* Pairing gate page */
+.pair-shell {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--color-bg);
+}
+
+.pair-topbar {
+  padding: 0 20px;
+}
+
+.pair-brand-name {
+  display: inline;
+}
+
+.pair-main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 18px 40px;
+}
+
+.pair-card {
+  width: min(420px, 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pair-code-input {
+  height: 48px;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-align: center;
+}
+
+.pair-submit-btn {
+  width: 100%;
+  min-height: 46px;
+}
+
+/* Dashboard summary */
+.dashboard-page {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dashboard-summary-card {
+  padding: 8px 24px;
+}
+
+.dashboard-summary-card.tactile-card:hover {
+  transform: none;
+}
+
+.summary-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.summary-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 4px;
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  border-radius: 8px;
+}
+
+.summary-row:last-child {
+  border-bottom: 0;
+}
+
+.summary-row:hover {
+  background-color: var(--nav-hover-bg);
+}
+
+.summary-row-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.summary-row-label {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.summary-row-note {
+  font-size: 12.5px;
+  color: var(--color-text-secondary);
+}
+
+.summary-row-value {
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  color: var(--color-primary);
+}
+
+/* Connection status banner & footer */
+.offline-banner {
+  margin-bottom: 16px;
+}
+
+.connection-pill {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.connection-pill[data-online='false'] {
+  color: var(--color-status-error);
+  font-weight: 600;
+}
+
+/* Mobile-friendly touch targets on phone screens */
+@media (max-width: 640px) {
+  .phone-connect-grid {
+    grid-template-columns: 1fr;
+    justify-items: start;
+  }
+
+  .action-button,
+  .secondary-button,
+  .forest-button,
+  .reply-btn {
+    min-height: 44px;
+  }
+
+  .outreach-tab {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+
+  .outreach-tabs {
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  .dashboard-summary-card {
+    padding: 6px 18px;
+  }
+
+  .floating-nav {
+    width: auto;
+    padding: 6px;
+  }
+
+  .floating-nav-list {
+    gap: 2px;
+  }
+}

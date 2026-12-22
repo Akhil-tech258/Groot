@@ -1,0 +1,51 @@
+# Dependencies and build output
+/node_modules/
+/dist/
+
+# Local data and SQLite databases (anchored so server/data and src/data stay tracked)
+/data/
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+
+# Environment files and local token/key configs
+.env
+.env.*
+!.env.example
+data/hosting.config.json
+*.local.json
+*.config.local.json
+*.secret.json
+*.secrets.json
+*.pem
+*.key
+
+# Generated prototypes, proposals, and exported archives
+/prototypes/
+/proposals/
+*.zip
+
+# Old reference code (never commit)
+/reference/
+
+# Logs, Playwright data, and screenshots
+*.log
+npm-debug.log*
+playwright-report/
+test-results/
+.playwright/
+playwright/.cache/
+blob-report/
+screenshots/
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

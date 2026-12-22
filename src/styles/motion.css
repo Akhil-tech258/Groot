@@ -1,0 +1,96 @@
+/* Functional motion only: explains press, lift, toggle, dock glide, and page change */
+
+.tactile-press {
+  transition:
+    transform var(--dur-release) var(--ease-spring),
+    background-color var(--dur-state) var(--ease-settle),
+    border-color var(--dur-state) var(--ease-settle),
+    color var(--dur-state) var(--ease-settle),
+    box-shadow var(--dur-state) var(--ease-settle);
+}
+
+.tactile-press:active:not(:disabled) {
+  transform: translateY(1px) scale(0.975);
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-settle);
+}
+
+/* Keep tooltip anchored calmly while only the icon compresses softly on tap */
+.floating-nav-item.tactile-press:active:not(:disabled) {
+  transform: none;
+}
+
+.floating-nav-icon {
+  transition: transform var(--dur-release) var(--ease-spring);
+}
+
+.floating-nav-item:active .floating-nav-icon {
+  transform: scale(0.88);
+  transition-duration: var(--dur-press);
+  transition-timing-function: var(--ease-settle);
+}
+
+.floating-nav-tooltip {
+  transition:
+    opacity 150ms var(--ease-settle),
+    transform 150ms var(--ease-settle);
+}
+
+.tactile-card {
+  transition:
+    transform var(--dur-lift) var(--ease-settle),
+    box-shadow var(--dur-lift) var(--ease-settle),
+    border-color var(--dur-lift) var(--ease-settle),
+    background-color var(--dur-lift) var(--ease-settle);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .tactile-card:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card-lift);
+    border-color: var(--card-border-hover);
+  }
+}
+
+.tactile-card:active {
+  transform: translateY(0) scale(0.996);
+  box-shadow: var(--shadow-card-press);
+  transition-duration: var(--dur-press);
+}
+
+.theme-switch-thumb {
+  transition: transform 280ms var(--ease-spring);
+}
+
+@keyframes page-settle {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-enter {
+  animation: page-settle var(--dur-page) var(--ease-settle);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .tactile-press:active:not(:disabled),
+  .floating-nav-item:active .floating-nav-icon,
+  .tactile-card:hover,
+  .tactile-card:active {
+    transform: none !important;
+  }
+}

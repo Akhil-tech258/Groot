@@ -1,0 +1,35 @@
+{
+  "name": "groot",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Private local web app for finding local businesses, managing outreach templates, tracking follow-ups, and preparing website proposals.",
+  "engines": {
+    "node": ">=26.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "dev:server": "node server/index.ts",
+    "dev:client": "vite",
+    "build": "vite build",
+    "start": "node server/index.ts",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.server.json",
+    "test": "node --test tests/*.test.ts",
+    "check:gmaps": "node scripts/check-gmaps-selectors.ts"
+  },
+  "dependencies": {
+    "@fontsource-variable/instrument-sans": "^5.3.1",
+    "playwright-core": "^1.66.1",
+    "qrcode-generator": "^2.0.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.2.0"
+  }
+}
